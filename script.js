@@ -12,15 +12,24 @@ const holdButton = document.querySelector("#holdButton");
 const holdResult = document.querySelector("#holdResult");
 const screens = Array.from(document.querySelectorAll(".story-screen"));
 const progressDots = Array.from(document.querySelectorAll(".progress-dot"));
+const levelBadge = document.querySelector("#levelBadge");
+const levelToast = document.querySelector("#levelToast");
+const levelToastTitle = document.querySelector("#levelToastTitle");
 let currentScreen = 0;
+let unlockedScreen = 0;
+updateProgress();
 
 heartButton.addEventListener("click", () => {
-  showScreen(1);
+  unlockScreen(1, "Лист для тебе");
   createHearts(10);
 });
 
 function showScreen(index) {
   if (index < 0 || index >= screens.length || index === currentScreen) return;
+  if (index > unlockedScreen) {
+    shakeProgress();
+    return;
+  }
   const previous = screens[currentScreen];
   const next = screens[index];
   const movingDown = index > currentScreen;
@@ -41,10 +50,78 @@ function showScreen(index) {
   progressDots.forEach((dot, dotIndex) => {
     dot.classList.toggle("is-active", dotIndex === index);
   });
+  levelBadge.textContent = `РІВЕНЬ ${index + 1}`;
+  levelBadge.classList.remove("is-popping");
+}
+
+function unlockScreen(index, title) {
+  if (index <= unlockedScreen) {
+    showScreen(index);
+    return;
+  }
+
+  unlockedScreen = index;
+  levelToastTitle.textContent = title;
+  levelToast.classList.add("is-visible");
+  levelBadge.classList.add("is-popping");
+  updateProgress();
+  createHearts(12);
+
+  window.setTimeout(() => {
+    levelToast.classList.remove("is-visible");
+  }, 1700);
+
+  window.setTimeout(() => {
+    showScreen(index);
+  }, 650);
+}
+
+function updateProgress() {
+  progressDots.forEach((dot, index) => {
+    dot.classList.toggle("is-locked", index > unlockedScreen);
+  });
+}
+
+function shakeProgress() {
+  progressDots.forEach((dot) => dot.classList.remove("is-active"));
+  progressDots[unlockedScreen].classList.add("is-active");
+  levelBadge.animate(
+    [
+      { transform: "translateX(-50%) translateX(-5px)" },
+      { transform: "translateX(-50%) translateX(5px)" },
+      { transform: "translateX(-50%)" }
+    ],
+    { duration: 220 }
+  );
 }
 
 document.querySelectorAll("[data-next]").forEach((button) => {
-  button.addEventListener("click", () => showScreen(currentScreen + 1));
+  button.addEventListener("click", () => {
+    if (currentScreen === 1) {
+      unlockScreen(2, "Причини кохання");
+    } else if (currentScreen === 2) {
+      const lovedCount = document.querySelectorAll(".reason.is-loved").length;
+      if (lovedCount === reasons.length) {
+        unlockScreen(3, "Потягни серце");
+      } else {
+        shakeProgress();
+      }
+    } else if (currentScreen === 3) {
+      if (orbit.classList.contains("is-connected")) {
+        unlockScreen(4, "Утримай надію");
+      } else {
+        shakeProgress();
+      }
+    } else if (currentScreen === 4) {
+      if (holdLove.classList.contains("is-complete")) {
+        unlockScreen(5, "Останній рівень");
+      } else {
+        shakeProgress();
+      }
+    } else {
+      showScreen(currentScreen + 1);
+    }
+  });
 });
 
 progressDots.forEach((dot, index) => {
@@ -75,6 +152,10 @@ reasons.forEach((reason) => {
     reason.classList.toggle("is-loved");
     const icon = reason.querySelector(".reason-heart");
     icon.textContent = reason.classList.contains("is-loved") ? "♥" : "♡";
+    if (document.querySelectorAll(".reason.is-loved").length === reasons.length) {
+      createHearts(8);
+      unlockScreen(3, "Потягни серце");
+    }
   });
 });
 
@@ -89,6 +170,8 @@ closeMessage.addEventListener("click", () => {
 
 restartButton.addEventListener("click", () => {
   loveMessage.classList.remove("is-open");
+  unlockedScreen = 0;
+  updateProgress();
 
   reasons.forEach((reason) => {
     reason.classList.remove("is-loved");
@@ -158,6 +241,7 @@ function connectOrbit() {
   orbitCopy.textContent = "Знайшла своє місце ❤️";
   createHearts(8);
   dragging = false;
+  unlockScreen(4, "Утримай надію");
 }
 
 draggableHeart.addEventListener("pointerdown", beginDrag);
@@ -194,6 +278,7 @@ function finishHold() {
   holdResult.textContent = "Ми — ми навіки ❤️";
   createHearts(18);
   if (navigator.vibrate) navigator.vibrate([35, 30, 70]);
+  unlockScreen(5, "Останній рівень");
 }
 
 holdButton.addEventListener("pointerdown", startHold);
