@@ -17,6 +17,7 @@ const levelToast = document.querySelector("#levelToast");
 const levelToastTitle = document.querySelector("#levelToastTitle");
 let currentScreen = 0;
 let unlockedScreen = 0;
+let letterTimer = null;
 updateProgress();
 
 heartButton.addEventListener("click", () => {
@@ -52,6 +53,13 @@ function showScreen(index) {
   });
   levelBadge.textContent = `РІВЕНЬ ${index + 1}`;
   levelBadge.classList.remove("is-popping");
+
+  if (index === 1) {
+    window.clearTimeout(letterTimer);
+    letterTimer = window.setTimeout(() => {
+      unlockScreen(2, "Причини кохання");
+    }, 2800);
+  }
 }
 
 function unlockScreen(index, title) {
@@ -95,57 +103,9 @@ function shakeProgress() {
   );
 }
 
-document.querySelectorAll("[data-next]").forEach((button) => {
-  button.addEventListener("click", () => {
-    if (currentScreen === 1) {
-      unlockScreen(2, "Причини кохання");
-    } else if (currentScreen === 2) {
-      const lovedCount = document.querySelectorAll(".reason.is-loved").length;
-      if (lovedCount === reasons.length) {
-        unlockScreen(3, "Потягни серце");
-      } else {
-        shakeProgress();
-      }
-    } else if (currentScreen === 3) {
-      if (orbit.classList.contains("is-connected")) {
-        unlockScreen(4, "Утримай надію");
-      } else {
-        shakeProgress();
-      }
-    } else if (currentScreen === 4) {
-      if (holdLove.classList.contains("is-complete")) {
-        unlockScreen(5, "Останній рівень");
-      } else {
-        shakeProgress();
-      }
-    } else {
-      showScreen(currentScreen + 1);
-    }
-  });
-});
-
 progressDots.forEach((dot, index) => {
   dot.addEventListener("click", () => showScreen(index));
 });
-
-let touchStartY = 0;
-let touchStartX = 0;
-
-window.addEventListener("touchstart", (event) => {
-  touchStartY = event.changedTouches[0].clientY;
-  touchStartX = event.changedTouches[0].clientX;
-}, { passive: true });
-
-window.addEventListener("touchend", (event) => {
-  const endY = event.changedTouches[0].clientY;
-  const endX = event.changedTouches[0].clientX;
-  const deltaY = touchStartY - endY;
-  const deltaX = touchStartX - endX;
-
-  if (Math.abs(deltaY) > 55 && Math.abs(deltaY) > Math.abs(deltaX) * 1.15) {
-    showScreen(currentScreen + (deltaY > 0 ? 1 : -1));
-  }
-}, { passive: true });
 
 reasons.forEach((reason) => {
   reason.addEventListener("click", () => {
@@ -170,6 +130,7 @@ closeMessage.addEventListener("click", () => {
 
 restartButton.addEventListener("click", () => {
   loveMessage.classList.remove("is-open");
+  window.clearTimeout(letterTimer);
   unlockedScreen = 0;
   updateProgress();
 
