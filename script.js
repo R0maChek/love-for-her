@@ -17,25 +17,25 @@ const finalHeart = document.querySelector("#finalHeart");
 const restartFinal = document.querySelector("#restartFinal");
 
 const levels = [
-  { kicker:"ПЕРШИЙ ШТРИХ", title:"Сердце прокинулось", subtitle:"Торкнись його п’ять разів", kind:"tap", count:5, result:"Оно вже б’ється частіше" },
+  { kicker:"ПЕРШИЙ ШТРИХ", title:"Серце прокинулось", subtitle:"Торкнись його п’ять разів", kind:"tap", count:5, result:"Воно вже б’ється частіше" },
   { kicker:"ТВОЯ ЄДИНА", title:"Що робить день теплішим?", subtitle:"Обери найправильніше", kind:"choice", choices:["Твоя посмішка","Добре слово","Твоя присутність"], correct:2, result:"Саме це — ти" },
   { kicker:"ЛОВИ ТЕПЛО", title:"Спіймай всі зірочки", subtitle:"Збери всі 6 маленьких зірок", kind:"catch", count:6, result:"У тебе зірки в руках" },
-  { kicker:"ОБІЙМИ", title:"Почувайся вдома", subtitle:"Утримуй сердечко дві секунди", kind:"hold", seconds:2, result:"Так тепло поруч із тобою" },
-  { kicker:"ПАСХА ДЛЯ СЕРЦЯ", title:"Знайди свій настрій", subtitle:"Натисни булавки у потрібному порядку", kind:"sequence", icons:["☾","♡","✦"], result:"Мелодія кохання" },
-  { kicker:"НАБЛИЖАЙСЯ", title:"Серце знайде дорогу", subtitle:"Потягни сердце до центру", kind:"drag", result:"Між нами уже коротша відстань" },
+  { kicker:"ОБІЙМИ", title:"Почувайся вдома", subtitle:"Утримуй серце дві секунди", kind:"hold", seconds:2, result:"Так тепло поруч із тобою" },
+  { kicker:"НІЖНІСТЬ", title:"Знайди свій настрій", subtitle:"Натисни символи у потрібному порядку", kind:"sequence", icons:["☾","♡","✦"], result:"Мелодія кохання" },
+  { kicker:"НАБЛИЖАЙСЯ", title:"Серце знайде дорогу", subtitle:"Потягни серце до центру", kind:"drag", result:"Між нами вже коротша відстань" },
   { kicker:"МІЙ СУЗІР’Я", title:"З’єднай усі точки", subtitle:"Натисни на всі зорі", kind:"constellation", count:7, result:"Ми у всіх зірках" },
-  { kicker:"НІЖНА ПИТАНКА", title:"Що я хочу робити з тобою?", subtitle:"Обери відповіді твоє серце", kind:"choice", choices:["Сміятися","Триматися за руки","Відкривати світ"], correct:1, result:"Усе разом" },
+  { kicker:"НІЖНЕ ПИТАННЯ", title:"Що я хочу робити з тобою?", subtitle:"Обери відповідь для серця", kind:"choice", choices:["Сміятися","Триматися за руки","Відкривати світ"], correct:1, result:"Усе разом" },
   { kicker:"КВІТОЧКА", title:"Зберемо букет", subtitle:"Торкнись усіх квітів", kind:"flowers", count:6, result:"Для тебе найніжніший букет" },
   { kicker:"НАМ ПОТРІБНО", title:"Тримаймося міцніше", subtitle:"Утримай обіймочку три секунди", kind:"hold", seconds:3, result:"Ніколи не відпущу" },
-  { kicker:"МОЄ ЧИСЛО", title:"Яке число між нами?", subtitle:"Обери одне сердечко", kind:"choice", choices:["Один світ","Два серця","Одна мить"], correct:1, result:"Два серця — один шлях" },
+  { kicker:"МОЄ ЧИСЛО", title:"Яке число між нами?", subtitle:"Обери одне серце", kind:"choice", choices:["Один світ","Два серця","Одна мить"], correct:1, result:"Два серця — один шлях" },
   { kicker:"СЕКРЕТНА КОМБІНАЦІЯ", title:"Збери нашу мелодію", subtitle:"По черзі натисни ♡, ✦, ☾", kind:"sequence", icons:["♡","✦","☾"], result:"Ти чуєш? Це ми" },
   { kicker:"СЛОВА ДЛЯ ТЕБЕ", title:"Знайди головне слово", subtitle:"Торкнись слів у правильному настрої", kind:"secret", words:["ти","моя","усмішка","домівка"], result:"Моя домівка — ти" },
   { kicker:"МІСЯЦЬ ДО ЗОРІ", title:"Поверни світло туди", subtitle:"Потягни місяць до зорі", kind:"drag", result:"Навіть ніч стає світлішою" },
   { kicker:"ЗБЕРИ ТЕПЛО", title:"Стань сонечком", subtitle:"Натисни на 5 теплих промінців", kind:"collect", count:5, result:"Світло твоє" },
   { kicker:"НАША ОБІЦЯНКА", title:"Що наважуся сказати?", subtitle:"Обери фразу на віки", kind:"choice", choices:["Буду поруч","Пам’ятати тебе","Любити щиро"], correct:2, result:"Буду поруч завжди" },
-  { kicker:"МАГІЯ", title:"Відтвори три ласки", subtitle:"Натисни символи: ☺, ♡, ♡", kind:"sequence", icons:["☺","♡","♡"], result:"Одна усмішка і два обійми" },
+  { kicker:"МАГІЯ", title:"Зіграй три ніжності", subtitle:"Натисни символи: ☺, ♡, ♡", kind:"sequence", icons:["☺","♡","♡"], result:"Одна усмішка і два обійми" },
   { kicker:"МІЙ ОБЕРІГ", title:"Залишаємося близько", subtitle:"Утримай пульс кохання чотири секунди", kind:"hold", seconds:4, result:"Мій оберіг — твоє серце" },
-  { kicker:"УСІ МОЇ ДНИ", title:"Знайди їх у крапках", subtitle:"Зберіть 7 маленьких сердечок", kind:"collect", count:7, result:"Кожен день починається з тебе" },
+  { kicker:"УСІ МОЇ ДНИ", title:"Знайди їх у крапках", subtitle:"Зберіть 7 маленьких сердець", kind:"collect", count:7, result:"Кожен день починається з тебе" },
   { kicker:"ОСТАННІЙ РИВЕНЬ", title:"Ти пройшла все", subtitle:"Натисни останнє серце три рази", kind:"tap", count:3, result:"Фінальне відчуття" }
 ];
 
@@ -102,7 +102,11 @@ function renderLevel() {
   progressFill.style.width = `${((current + 1) / levels.length) * 100}%`;
   levelKicker.textContent = level.kicker;
   levelTitle.textContent = level.title;
-  levelSubtitle.textContent = level.subtitle;
+  const nicknameLevels = [1, 4, 8, 12, 16, 19];
+  const firstLetter = level.subtitle.charAt(0).toLowerCase();
+  levelSubtitle.textContent = nicknameLevels.includes(current)
+    ? `сонечко, ${firstLetter}${level.subtitle.slice(1)}`
+    : level.subtitle;
   playArea.innerHTML = "";
 
   if (level.kind === "tap") renderTap(level);

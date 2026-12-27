@@ -58,7 +58,7 @@ button { font: inherit; }
   width: 100%;
   height: 100svh;
   display: grid;
-  grid-template-rows: 64px 5px minmax(0, 1fr) 92px;
+  grid-template-rows: 56px 4px minmax(0, 1fr) 78px;
   padding-top: env(safe-area-inset-top);
 }
 
@@ -146,7 +146,7 @@ button { font: inherit; }
   max-width: 360px;
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(38px, 11.5vw, 58px);
+  font-size: clamp(32px, 9.8vw, 46px);
   font-weight: 400;
   line-height: .98;
   letter-spacing: -1.5px;
@@ -158,14 +158,14 @@ button { font: inherit; }
   margin: 12px 0 8px;
   color: var(--muted);
   font-family: Georgia, serif;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
 .play-area {
   position: relative;
   width: min(330px, 86vw);
-  min-height: 210px;
+  min-height: 170px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -191,7 +191,7 @@ button { font: inherit; }
 
 .next-button {
   width: min(310px, 88vw);
-  height: 62px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -252,10 +252,10 @@ button { font: inherit; }
 .constellation-dot:active { transform: scale(.92); }
 
 .big-heart {
-  width: 132px;
-  height: 132px;
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
-  font-size: 68px;
+  font-size: 58px;
   text-shadow: 0 0 18px rgba(246,168,187,.55);
   animation: heart-breathe 1.8s ease-in-out infinite;
 }
@@ -271,11 +271,11 @@ button { font: inherit; }
 }
 
 .choice-button {
-  min-height: 64px;
+  min-height: 56px;
   border-radius: 18px;
   color: var(--ink);
   font-family: Georgia, serif;
-  font-size: 16px;
+  font-size: 14px;
 }
 .choice-button.is-chosen {
   color: var(--wine);
@@ -287,8 +287,8 @@ button { font: inherit; }
 .tiny-action,
 .flower,
 .constellation-dot {
-  width: 72px;
-  height: 72px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   font-size: 28px;
 }
@@ -309,8 +309,8 @@ button { font: inherit; }
 
 .hold-control {
   position: relative;
-  width: 150px;
-  height: 150px;
+  width: 130px;
+  height: 130px;
   border-radius: 50%;
   color: var(--ink);
   font-family: Georgia, serif;
@@ -330,7 +330,7 @@ button { font: inherit; }
 .drag-zone {
   position: relative;
   width: 100%;
-  height: 210px;
+  height: 180px;
   border: 1px dashed rgba(255,216,223,.12);
   border-radius: 28px;
   touch-action: none;
@@ -339,8 +339,8 @@ button { font: inherit; }
   position: absolute;
   left: 20px;
   top: 70px;
-  width: 82px;
-  height: 82px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   font-size: 40px;
   touch-action: none;
@@ -349,8 +349,8 @@ button { font: inherit; }
   position: absolute;
   right: 18px;
   top: 64px;
-  width: 94px;
-  height: 94px;
+  width: 84px;
+  height: 84px;
   display: grid;
   place-items: center;
   border: 1px solid rgba(255,216,223,.18);
