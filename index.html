@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#170812" />
+  <title>Для тебе</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero is-active" id="hero">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+
+      <div class="intro">
+        <p class="eyebrow">МАЛЕНЬКА ІСТОРІЯ</p>
+        <h1>Для тебе <span>♡</span></h1>
+        <p class="subtitle">натисни на сердечко</p>
+      </div>
+
+      <button class="heart-button" id="heartButton" aria-label="Відкрити лист">
+        <span class="heart-glow"></span>
+        <span class="heart">♥</span>
+        <span class="tap-ripple"></span>
+      </button>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+
+    <section class="letter" id="letter">
+      <article class="letter-card">
+        <p class="letter-kicker">Мій маленький секрет</p>
+        <h2>Я люблю тебе<br><em>саме такою</em></h2>
+        <p class="letter-copy">
+          За твою усмішку, тепло й те, як ти робиш звичайний день особливим.
+          Поруч із тобою світ відчувається ніжніше.
+        </p>
+        <div class="signature">
+          <span>на завжди</span>
+          <strong>твій</strong>
+        </div>
+      </article>
+    </section>
+
+    <section class="reasons" id="reasons">
+      <div class="section-heading">
+        <p>КІЛЬКА ПРИЧИН</p>
+        <h2>Чому ти — <em>моє кохання</em></h2>
+      </div>
+
+      <div class="reason-list">
+        <button class="reason" type="button">
+          <span class="reason-number">01</span>
+          <span class="reason-text">Ти мені сниться навіть наяву</span>
+          <span class="reason-heart">♡</span>
+        </button>
+        <button class="reason" type="button">
+          <span class="reason-number">02</span>
+          <span class="reason-text">Твоя усмішка — моя улюблена</span>
+          <span class="reason-heart">♡</span>
+        </button>
+        <button class="reason" type="button">
+          <span class="reason-number">03</span>
+          <span class="reason-text">З тобою хочеться ділити все</span>
+          <span class="reason-heart">♡</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="orbit-game" id="orbitGame">
+      <p class="promise-kicker">ОДНА ЖЕСТА — ДО МЕНЕ</p>
+      <h2>Потягни серце</h2>
+      <p class="orbit-copy" id="orbitCopy">Я знаходжу тебе завжди</p>
+
+      <div class="love-orbit" id="loveOrbit">
+        <div class="orbit-line" aria-hidden="true"></div>
+        <div class="orbit-target" aria-label="Мене">ТУТ Я</div>
+        <button class="draggable-heart" id="draggableHeart" type="button" aria-label="Потягни серце до мене">♥</button>
+      </div>
+    </section>
+
+    <section class="hold-love" id="holdLove">
+      <p class="promise-kicker">УТРИМАЙ ТРОХИ</p>
+      <h2>Нам потрібно</h2>
+      <button class="hold-button" id="holdButton" type="button">
+        <span class="hold-ring"></span>
+        <span class="hold-label">утримуй</span>
+      </button>
+      <p class="hold-result" id="holdResult">Ще трохи ближче...</p>
+    </section>
+
+    <section class="promise" id="promise">
+      <p class="promise-kicker">МОЯ ОБІЦЯНКА</p>
+      <h2>Я буду поруч.<br><span>Завжди.</span></h2>
+
+      <button class="love-button" id="loveButton" type="button">
+        <span>Натисни сюди</span>
+        <span class="love-arrow">♥</span>
+      </button>
+    </section>
+  </main>
+
+  <div class="love-message" id="loveMessage" role="dialog" aria-modal="true" aria-labelledby="loveTitle">
+    <button class="close-message" id="closeMessage" aria-label="Закрити">×</button>
+    <div class="message-heart">♥</div>
+    <p>ТИ МОЄ</p>
+    <h2 id="loveTitle">найщасливіше<br>відчуття</h2>
+    <button class="restart-button" id="restartButton" type="button">
+      <span>Подивитися ще раз</span>
+      <span>↺</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
