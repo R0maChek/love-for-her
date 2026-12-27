@@ -2,131 +2,59 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#170812" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0914" />
   <title>Для тебе</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>
-  <div class="level-badge" id="levelBadge">РІВЕНЬ 1</div>
-  <div class="level-toast" id="levelToast">
-    <span class="level-toast-icon">♥</span>
-    <div>
-      <small>РОЗБЛОКОВАНО</small>
-      <strong id="levelToastTitle">Новий рівень</strong>
-    </div>
+  <div class="ambient" aria-hidden="true">
+    <span></span><span></span><span></span>
   </div>
-  <nav class="story-progress" aria-label="Екрани історії">
-    <span class="progress-dot is-active"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-    <span class="progress-dot"></span>
-  </nav>
 
-  <main class="story" id="story">
-    <section class="story-screen hero is-active" id="hero" data-index="0">
-      <div class="orb orb-one"></div>
-      <div class="orb orb-two"></div>
-
-      <div class="intro">
-        <p class="eyebrow">МАЛЕНЬКА ІСТОРІЯ</p>
-        <h1>Для тебе <span>♡</span></h1>
-        <p class="subtitle">натисни на сердечко</p>
+  <main class="game" id="game">
+    <header class="game-top">
+      <button class="mute-button" id="muteButton" type="button" aria-label="Вимкнути звук">♪</button>
+      <div class="level-name">
+        <small>РІВЕНЬ</small>
+        <strong id="levelNumber">01</strong>
+        <span>/ 20</span>
       </div>
+      <button class="restart-button" id="restartButton" type="button" aria-label="Почати спочатку">↺</button>
+    </header>
 
-      <button class="heart-button" id="heartButton" aria-label="Відкрити лист">
-        <span class="heart-glow"></span>
-        <span class="heart">♥</span>
-        <span class="tap-ripple"></span>
+    <div class="progress-track" aria-label="Прогрес">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <section class="level-card" id="levelCard" aria-live="polite">
+      <p class="level-kicker" id="levelKicker"></p>
+      <h1 id="levelTitle"></h1>
+      <p class="level-subtitle" id="levelSubtitle"></p>
+      <div class="play-area" id="playArea"></div>
+      <p class="task-result" id="taskResult"></p>
+    </section>
+
+    <footer class="game-footer">
+      <button class="next-button" id="nextButton" type="button" disabled>
+        <span id="nextLabel">Виконай завдання</span>
+        <b>→</b>
       </button>
-
-    </section>
-
-    <section class="story-screen letter" id="letter" data-index="1">
-      <article class="letter-card">
-        <p class="letter-kicker">Мій маленький секрет</p>
-        <h2>Я люблю тебе<br><em>саме такою</em></h2>
-        <p class="letter-copy">
-          За твою усмішку, тепло й те, як ти робиш звичайний день особливим.
-          Поруч із тобою світ відчувається ніжніше.
-        </p>
-        <div class="signature">
-          <span>на завжди</span>
-          <strong>твій</strong>
-        </div>
-      </article>
-    </section>
-
-    <section class="story-screen reasons" id="reasons" data-index="2">
-      <div class="section-heading">
-        <p>КІЛЬКА ПРИЧИН</p>
-        <h2>Чому ти — <em>моє кохання</em></h2>
-      </div>
-
-      <div class="reason-list">
-        <button class="reason" type="button">
-          <span class="reason-number">01</span>
-          <span class="reason-text">Ти мені сниться навіть наяву</span>
-          <span class="reason-heart">♡</span>
-        </button>
-        <button class="reason" type="button">
-          <span class="reason-number">02</span>
-          <span class="reason-text">Твоя усмішка — моя улюблена</span>
-          <span class="reason-heart">♡</span>
-        </button>
-        <button class="reason" type="button">
-          <span class="reason-number">03</span>
-          <span class="reason-text">З тобою хочеться ділити все</span>
-          <span class="reason-heart">♡</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="story-screen orbit-game" id="orbitGame" data-index="3">
-      <p class="promise-kicker">ОДНА ЖЕСТА — ДО МЕНЕ</p>
-      <h2>Потягни серце</h2>
-      <p class="orbit-copy" id="orbitCopy">Я знаходжу тебе завжди</p>
-
-      <div class="love-orbit" id="loveOrbit">
-        <div class="orbit-line" aria-hidden="true"></div>
-        <div class="orbit-target" aria-label="Мене">ТУТ Я</div>
-        <button class="draggable-heart" id="draggableHeart" type="button" aria-label="Потягни серце до мене">♥</button>
-      </div>
-    </section>
-
-    <section class="story-screen hold-love" id="holdLove" data-index="4">
-      <p class="promise-kicker">УТРИМАЙ ТРОХИ</p>
-      <h2>Нам потрібно</h2>
-      <button class="hold-button" id="holdButton" type="button">
-        <span class="hold-ring"></span>
-        <span class="hold-label">утримуй</span>
-      </button>
-      <p class="hold-result" id="holdResult">Ще трохи ближче...</p>
-    </section>
-
-    <section class="story-screen promise" id="promise" data-index="5">
-      <p class="promise-kicker">МОЯ ОБІЦЯНКА</p>
-      <h2>Я буду поруч.<br><span>Завжди.</span></h2>
-
-      <button class="love-button" id="loveButton" type="button">
-        <span>Натисни сюди</span>
-        <span class="love-arrow">♥</span>
-      </button>
-    </section>
+    </footer>
   </main>
 
-  <div class="love-message" id="loveMessage" role="dialog" aria-modal="true" aria-labelledby="loveTitle">
-    <button class="close-message" id="closeMessage" aria-label="Закрити">×</button>
-    <div class="message-heart">♥</div>
-    <p>ТИ МОЄ</p>
-    <h2 id="loveTitle">найщасливіше<br>відчуття</h2>
-    <button class="restart-button" id="restartButton" type="button">
-      <span>Подивитися ще раз</span>
-      <span>↺</span>
-    </button>
+  <div class="level-popup" id="levelPopup" role="status">
+    <div class="popup-heart">♥</div>
+    <small>РІВЕНЬ ПРОЙДЕНО</small>
+    <strong id="popupTitle"></strong>
+  </div>
+
+  <div class="final-screen" id="finalScreen" role="dialog" aria-modal="true">
+    <div class="final-stars" aria-hidden="true"></div>
+    <p>УСІ 20 РІВНІВ</p>
+    <h2>Я обираю тебе.<br><em>Кожного дня.</em></h2>
+    <button class="final-heart" id="finalHeart" type="button" aria-label="Кохаю тебе">♥</button>
+    <button class="restart-final" id="restartFinal" type="button">Пройти ще раз <span>↺</span></button>
   </div>
 
   <script src="script.js"></script>
