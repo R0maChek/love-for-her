@@ -27,6 +27,8 @@ body {
   user-select: none;
 }
 
+[hidden] { display: none !important; }
+
 button { font: inherit; }
 
 .ambient {
@@ -56,6 +58,8 @@ button { font: inherit; }
   position: relative;
   z-index: 2;
   width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
   height: 100svh;
   display: grid;
   grid-template-rows: 56px 4px minmax(0, 1fr) 78px;

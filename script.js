@@ -76,11 +76,15 @@ function completeLevel() {
   nextLabel.textContent = current === levels.length - 1 ? "Завершити гру" : "Наступний рівень";
   taskResult.textContent = levels[current].result;
   popupTitle.textContent = levels[current].title;
+  levelPopup.hidden = false;
   levelPopup.classList.add("is-visible");
   burst(12);
   tone(660);
   window.clearTimeout(popupTimer);
-  popupTimer = window.setTimeout(() => levelPopup.classList.remove("is-visible"), 1300);
+  popupTimer = window.setTimeout(() => {
+    levelPopup.classList.remove("is-visible");
+    levelPopup.hidden = true;
+  }, 1300);
 }
 
 function resetNext() {
@@ -89,6 +93,7 @@ function resetNext() {
   nextLabel.textContent = "Виконай завдання";
   taskResult.textContent = "";
   levelPopup.classList.remove("is-visible");
+  levelPopup.hidden = true;
 }
 
 function renderLevel() {
@@ -394,6 +399,7 @@ function renderSecret(level) {
 nextButton.addEventListener("click", () => {
   if (nextButton.disabled) return;
   if (current === levels.length - 1) {
+    finalScreen.hidden = false;
     finalScreen.classList.add("is-visible");
     burst(40);
   } else {
@@ -404,11 +410,13 @@ nextButton.addEventListener("click", () => {
 
 restartButton.addEventListener("click", () => {
   current = 0;
+  finalScreen.hidden = true;
   finalScreen.classList.remove("is-visible");
   renderLevel();
 });
 
 restartFinal.addEventListener("click", () => {
+  finalScreen.hidden = true;
   finalScreen.classList.remove("is-visible");
   current = 0;
   renderLevel();
