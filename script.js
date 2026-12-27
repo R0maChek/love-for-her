@@ -10,11 +10,65 @@ const orbitCopy = document.querySelector("#orbitCopy");
 const holdLove = document.querySelector("#holdLove");
 const holdButton = document.querySelector("#holdButton");
 const holdResult = document.querySelector("#holdResult");
+const screens = Array.from(document.querySelectorAll(".story-screen"));
+const progressDots = Array.from(document.querySelectorAll(".progress-dot"));
+let currentScreen = 0;
 
 heartButton.addEventListener("click", () => {
-  document.querySelector("#letter").scrollIntoView({ behavior: "smooth" });
+  showScreen(1);
   createHearts(10);
 });
+
+function showScreen(index) {
+  if (index < 0 || index >= screens.length || index === currentScreen) return;
+  const previous = screens[currentScreen];
+  const next = screens[index];
+  const movingDown = index > currentScreen;
+
+  previous.classList.remove("is-active");
+  previous.classList.add(movingDown ? "is-leaving-up" : "is-leaving-down");
+  next.classList.remove("is-leaving-up", "is-leaving-down");
+
+  window.setTimeout(() => {
+    next.classList.add("is-active");
+  }, 20);
+
+  window.setTimeout(() => {
+    previous.classList.remove("is-leaving-up", "is-leaving-down");
+  }, 700);
+
+  currentScreen = index;
+  progressDots.forEach((dot, dotIndex) => {
+    dot.classList.toggle("is-active", dotIndex === index);
+  });
+}
+
+document.querySelectorAll("[data-next]").forEach((button) => {
+  button.addEventListener("click", () => showScreen(currentScreen + 1));
+});
+
+progressDots.forEach((dot, index) => {
+  dot.addEventListener("click", () => showScreen(index));
+});
+
+let touchStartY = 0;
+let touchStartX = 0;
+
+window.addEventListener("touchstart", (event) => {
+  touchStartY = event.changedTouches[0].clientY;
+  touchStartX = event.changedTouches[0].clientX;
+}, { passive: true });
+
+window.addEventListener("touchend", (event) => {
+  const endY = event.changedTouches[0].clientY;
+  const endX = event.changedTouches[0].clientX;
+  const deltaY = touchStartY - endY;
+  const deltaX = touchStartX - endX;
+
+  if (Math.abs(deltaY) > 55 && Math.abs(deltaY) > Math.abs(deltaX) * 1.15) {
+    showScreen(currentScreen + (deltaY > 0 ? 1 : -1));
+  }
+}, { passive: true });
 
 reasons.forEach((reason) => {
   reason.addEventListener("click", () => {
@@ -51,7 +105,7 @@ restartButton.addEventListener("click", () => {
   holdProgress = 0;
   holdResult.textContent = "Ще трохи ближче...";
 
-  document.querySelector("#hero").scrollIntoView({ behavior: "smooth" });
+  showScreen(0);
 });
 
 let dragging = false;
